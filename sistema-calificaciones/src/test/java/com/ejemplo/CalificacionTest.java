@@ -77,4 +77,44 @@ class CalificacionTest {
     void testEstaAprobadoCaso8Reto() {
         assertFalse(calificacion.estaAprobado(12.99));
     }
+
+    // ==========================================
+    // NUEVAS PRUEBAS: calcularPrecioFinal()
+    // ==========================================
+
+    @Test
+    @DisplayName("Caso 1 Descuento: Precio 100 con 10% debe ser 90")
+    void testCalcularPrecioFinalCaso1() {
+        double resultado = calificacion.calcularPrecioFinal(100, 10);
+        assertEquals(90.0, resultado, 0.001);
+    }
+
+    @Test
+    @DisplayName("Caso 2 Descuento: Precio 200 con 20% debe ser 160")
+    void testCalcularPrecioFinalCaso2() {
+        double resultado = calificacion.calcularPrecioFinal(200, 20);
+        assertEquals(160.0, resultado, 0.001);
+    }
+
+    @Test
+    @DisplayName("Caso 3 Descuento: Precio 50 con 0% debe ser 50")
+    void testCalcularPrecioFinalCaso3() {
+        double resultado = calificacion.calcularPrecioFinal(50, 0);
+        assertEquals(50.0, resultado, 0.001);
+    }
+
+    @Test
+    @DisplayName("Caso 4 Descuento: Precio 500 con 50% debe ser 250")
+    void testCalcularPrecioFinalCaso4() {
+        double resultado = calificacion.calcularPrecioFinal(500, 50);
+        assertEquals(250.0, resultado, 0.001);
+    }
+
+    @Test
+    @DisplayName("Caso 5 Descuento (Reto): Precio 100 con 25% de descuento (Descuento de Temporada)")
+    void testCalcularPrecioFinalCaso5Reto() {
+        // Se prueba un descuento del 25%, estándar para ofertas de temporada
+        double resultado = calificacion.calcularPrecioFinal(100, 25);
+        assertEquals(75.0, resultado, 0.001);
+    }
 }

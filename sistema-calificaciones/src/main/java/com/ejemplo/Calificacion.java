@@ -11,4 +11,9 @@ public class Calificacion {
     public boolean estaAprobado(double promedio) {
         return promedio >= 13.0;
     }
+
+    // Nuevo método agregado
+    public double calcularPrecioFinal(double precio, double descuento) {
+        return precio - (precio * descuento / 100);
+    }
 }
